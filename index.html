@@ -13,13 +13,13 @@
   <meta property="og:image:height" content="630"/>
 
 
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
+  <meta name="twitter:title" content="OSG-Q3: Robust OpenSCENARIO Generation with Advanced Strategies on Large Language Models">
+  <meta name="twitter:description" content="A simulator-aware LLM-based framework for converting natural-language ADAS requirements into executable OpenSCENARIO scenarios.">
   <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="twitter:image" content="https://adml4u.github.io/OSG-Q3/static/images/OSG-Q3-bg-trans.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="keywords" content="ADAS testing, scenario generation, large language models, OpenSCENARIO, intermediate scenario representation, checklist evaluation">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
@@ -90,14 +90,14 @@
                   <div class="column has-text-centered">
                     <div class="publication-links">
 
-                    <!-- Supplementary PDF link -->
+                    <!-- Conference link (paper URL not available yet) -->
                     <span class="link-block">
-                      <a href="static/pdfs/OSG_Q3_Framework.pdf" target="_blank"
+                      <a href="https://aicon-conf.eai-conferences.org/2026/" target="_blank"
                       class="external-link button is-normal is-rounded is-dark">
                       <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
+                        <i class="fas fa-university"></i>
                       </span>
-                      <span>Paper</span>
+                      <span>AICON 2026</span>
                     </a>
                   </span>
 
@@ -121,17 +121,14 @@
 </section>
 
 
-<!-- Teaser video-->
+<!-- Teaser: esmini driver's view + chase camera -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <video poster="" id="tree" autoplay controls muted loop height="100%">
-        <!-- Your video here -->
-        <source src="static/videos/ML4U_AEB_016.03.mp4"
-        type="video/mp4">
-      </video>
+      <img src="static/gifs/football-kid-merged.gif" id="teaser-gif" class="teaser-gif"
+           alt="Generated scenario: a kid chases a ball into the road and the ego car swerves into the next lane">
       <h2 class="subtitle has-text-centered">
-        <p>The ego vehicle is traveling at 60 km/h with no load toward a collision point. A bicycle begins moving from the near side of the road toward the same collision point at a speed of 15 km/h. With no braking action applied by the ego vehicle, its frontal structure strikes the bicycle at an overlap of 50% of the vehicle's width.</p>
+        <p>The ego car is driving at 40 km/h in the middle lane. A kid drops a ball and runs after it into the road, so the ego car swerves left into the next lane, right in front of a car coming up from behind at 68 km/h, and gets hit.</p>
       </h2>
     </div>
   </div>
@@ -146,7 +143,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Advanced Driver Assistance System (ADAS) testing is a critical process for validating driving functions before deployment. This process requires practitioners to transform natural language scenario descriptions into standardized formats for simulation. However, manual creation of executable scenarios is often laborious, complex, and time-consuming. Direct Large Language Model (LLM) application frequently fails due to syntax errors and hallucinations. In this work, we propose <b>OSG-Q3</b>, a simulator-aware LLM-based framework that generates a structured JSON representation through context-acquisition tools and then deterministically converts it into standardized scenarios. To ensure rigorous evaluation, we introduce a criteria-based benchmark of 162 collected ADAS test cases written in natural language, covering multiple ADAS functionalities. Experiments demonstrate that OSG-Q3 substantially improves scenario generation performance, increasing the success rate from <b>36.4%</b> with direct Sonnet 4.6 inference to <b>62.3%</b> under the OSG-Q3 framework. Furthermore, when deployed with a fine-tuned Qwen3-4B model, OSG-Q3 achieves the strongest performance among all evaluated configurations, reaching <b>76.5%</b> scenario success rate, and outperforming Sonnet 4.6 by <b>14.2%</b> under the same setting. These results indicate that the key components of OSG-Q3, including the intermediate representation and the fine-tuned model, each contribute to improving overall scenario generation performance.
+            Advanced Driver Assistance System (ADAS) testing is a critical process for validating driving functions before deployment. This process requires practitioners to transform natural language scenario descriptions into standardized formats for simulation. However, manual creation of executable scenarios is often laborious, complex, and time-consuming. Direct Large Language Model (LLM) application frequently fails due to syntax errors and hallucinations. In this work, we propose <b>OSG-Q3</b>, a simulator-aware LLM-based framework that generates a structured JSON representation through context-acquisition tools and then deterministically converts it into standardized scenarios. To ensure rigorous evaluation, we introduce a criteria-based benchmark of 162 collected ADAS test cases written in natural language, covering multiple ADAS functionalities. On the 32 held-out test scenarios, OSG-Q3 improves Sonnet 4.6 scenario success from <b>6.2%</b> to <b>25.0%</b> and criteria success from <b>36.0%</b> to <b>61.6%</b>, compared with direct OpenSCENARIO generation. Within OSG-Q3, fine-tuning Qwen3-4B raises scenario success from <b>15.6%</b> to <b>34.4%</b>. These results highlight the benefits of simulator-aware structured generation and fine-tuning for compact models.
           </p>
         </div>
       </div>
@@ -154,6 +151,40 @@
   </div>
 </section>
 <!-- End paper abstract -->
+
+<!-- Background: OpenSCENARIO and OpenDRIVE -->
+<section class="hero is-light is-small">
+  <div class="hero-body">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-three-quarters">
+        <h3 class="title is-3" style="text-align: center; padding-bottom: 5px; color: #1e90ff;"><b>Background</b></h3>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="section background">
+  <div class="container is-max-desktop">
+    <div class="content has-text-justified">
+      <p>
+        <b>esmini</b> executes scenarios described in <b>OpenSCENARIO</b> (<code>.xosc</code>), which specifies entities, maneuvers, and triggers, and references an <b>OpenDRIVE</b> (<code>.xodr</code>) road network. A generated scenario must therefore be schema-valid and consistent with the map topology and the simulator's asset catalogs.
+      </p>
+    </div>
+    <div class="columns is-vcentered">
+      <div class="column">
+        <img src="static/gifs/xosc-scroll.gif" class="background-gif" alt="Scrolling through the OpenSCENARIO XML file of the football-kid scenario">
+        <p class="background-caption"><b>OpenSCENARIO</b> (<code>.xosc</code>): scenario description</p>
+      </div>
+      <div class="column">
+        <img src="static/gifs/Town07SISignals-map-tour-explained-en.gif" class="background-gif" alt="Annotated tour of the Town07 OpenDRIVE road network">
+        <p class="background-caption"><b>OpenDRIVE</b> (<code>.xodr</code>): road network (Town07)</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End background -->
 
 <section class="hero is-light is-small">
   <div class="hero-body">
@@ -292,12 +323,12 @@
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
-      <pre><code>@misc{tri2026osgq3,
-  title={OSG-Q3: Robust OpenSCENARIO Generation with Advanced Strategies on Large Language Models},
-  author={Tran Cao Tri Doan and Huy Tran and Dac Hoang Phu Nguyen and Duc Dung Nguyen},
-  year={2026},
-  institution={AITech Lab, Ho Chi Minh City University of Technology, VNUHCM, Vietnam},
-  url={https://github.com/ADML4U/OSG-Q3}
+      <pre><code>@inproceedings{tri2026osgq3,
+  title     = {OSG-Q3: Robust OpenSCENARIO Generation with Advanced Strategies on Large Language Models},
+  author    = {Tran Cao Tri Doan and Huy Tran and Dac Hoang Phu Nguyen and Duc Dung Nguyen},
+  booktitle = {EAI AICON 2026},
+  year      = {2026},
+  url       = {https://github.com/ADML4U/OSG-Q3}
 }</code></pre>
     </div>
 </section>
